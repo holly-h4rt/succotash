@@ -17,8 +17,15 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: 25.0.5+100000002.0.LTS
+          java-version: '21'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Build
-        run: ./gradlew build
+      - name: Build succotashPlus Release
+        run: ./gradlew :app:assembleSuccotashPlusRelease
+      - name: Build succotashLite Release
+        run: ./gradlew :app:assembleSuccotashLiteRelease
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: app/build/outputs/apk/**/*.apk
