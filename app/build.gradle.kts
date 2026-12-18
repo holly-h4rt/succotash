@@ -45,6 +45,18 @@ android {
         compose = true
     }
 
+    signingConfigs {
+        val keystore = System.getenv("SUCCOTASH_KEYSTORE")
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("SUCCOTASH_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SUCCOTASH_KEY_ALIAS")
+                keyPassword = System.getenv("SUCCOTASH_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         named("debug") {
             isMinifyEnabled = false
@@ -55,6 +67,8 @@ android {
         }
 
         named("release") {
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             isMinifyEnabled = !isCi
             isShrinkResources = !isCi
             setProguardFiles(listOf("proguard-project.txt"))

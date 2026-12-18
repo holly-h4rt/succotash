@@ -21,6 +21,9 @@ Based on [Lightning Browser](https://github.com/anthonycr/Lightning-Browser) by 
 ### Supported architecture
 * `arm64-v8a` (64-bit ARM) only
 
+### Signing
+Release APKs are signed with the keystore from `SUCCOTASH_KEYSTORE`, `SUCCOTASH_KEYSTORE_PASSWORD`, `SUCCOTASH_KEY_ALIAS`, and `SUCCOTASH_KEY_PASSWORD` when those are set. Without them, they fall back to the debug key so the build output can still be installed.
+
 ### Permissions
 
 #### Automatically granted
