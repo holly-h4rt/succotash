@@ -60,10 +60,6 @@ android {
             setProguardFiles(listOf("proguard-project.txt"))
             enableUnitTestCoverage = false
             enableAndroidTestCoverage = false
-
-            ndk {
-                abiFilters.add("arm64-v8a")
-            }
         }
     }
 

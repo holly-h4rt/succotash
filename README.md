@@ -18,6 +18,9 @@ Based on [Lightning Browser](https://github.com/anthonycr/Lightning-Browser) by 
 
 * Customizable search suggestions
 
+### Supported architecture
+* `arm64-v8a` (64-bit ARM) only
+
 ### Permissions
 
 #### Automatically granted
