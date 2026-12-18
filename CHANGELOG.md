@@ -14,6 +14,7 @@ Upcoming
 - New: Dynamically limit active tabs for improved memory management
 - Fixed: A large number of accumulated bugs
 - Removed: Ask search engine option (RIP)
+- Changed: Only arm64-v8a (64-bit ARM) devices are supported
 
 Version 5.1.0 *(2019-10-01)*
 ----------------------------
