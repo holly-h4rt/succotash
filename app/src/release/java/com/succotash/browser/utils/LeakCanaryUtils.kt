@@ -1,4 +1,4 @@
-package acr.browser.lightning.utils
+package com.succotash.browser.utils
 
 import javax.inject.Inject
 

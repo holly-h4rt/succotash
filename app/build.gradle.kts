@@ -2,7 +2,7 @@ import app.cash.licensee.SpdxId
 
 plugins {
     id("com.android.application")
-    id("com.google.devtools.ksp") version "2.4.20"
+    id("com.google.devtools.ksp") version "2.3.16"
     id("com.anthonycr.plugins.mezzanine") version "2.5.0"
     id("com.autonomousapps.dependency-analysis") version "3.21.0"
     id("com.squareup.sort-dependencies") version "0.21.0"
@@ -13,15 +13,19 @@ plugins {
 }
 
 android {
-    compileSdk = 38
-    compileSdkMinor = 0
+    compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
-        buildToolsVersion = "38.0.0"
+        buildToolsVersion = "37.0.0"
         minSdk = 24
-        targetSdk = 38
+        targetSdk = 37
         versionName = "5.1.0"
         vectorDrawables.useSupportLibrary = true
+
+        ndk {
+            abiFilters.add("arm64-v8a")
+        }
     }
 
     val isCi = System.getenv("CI") == "true"
@@ -116,21 +120,21 @@ androidComponents {
 }
 
 dependencies {
-    val robolectric = "4.19.0"
+    val robolectric = "4.18.1"
     val mezzanineVersion = "2.5.0"
-    val daggerVersion = "2.62"
+    val daggerVersion = "2.61"
     val kotlin = "2.5.0"
-    val datastore = "1.4.0"
-    val coil = "3.8.0"
-    val coroutines = "1.12.0"
-    val leakcanary = "2.15"
-    val lifecycle = "2.12.0"
-    val serialization = "1.14.0"
-    val appcompat = "1.9.0"
+    val datastore = "1.3.0"
+    val coil = "3.7.0"
+    val coroutines = "1.11.0"
+    val leakcanary = "2.14"
+    val lifecycle = "2.11.1"
+    val serialization = "1.13.0"
+    val appcompat = "1.8.0"
 
-    implementation(platform("androidx.compose:compose-bom:2027.06.00"))
-    implementation("androidx.activity:activity:1.14.0")
-    implementation("androidx.activity:activity-compose:1.14.0")
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.activity:activity:1.13.0")
+    implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.annotation:annotation:1.11.0")
     implementation("androidx.appcompat:appcompat:$appcompat")
     implementation("androidx.appcompat:appcompat-resources:$appcompat")
@@ -152,17 +156,17 @@ dependencies {
     implementation("androidx.datastore:datastore-core:$datastore")
     implementation("androidx.datastore:datastore-preferences:$datastore")
     implementation("androidx.datastore:datastore-preferences-core:$datastore")
-    implementation("androidx.fragment:fragment:1.10.0")
+    implementation("androidx.fragment:fragment:1.9.2")
     implementation("androidx.lifecycle:lifecycle-common:$lifecycle")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycle")
     implementation("androidx.palette:palette:1.1.0")
-    implementation("androidx.webkit:webkit:1.19.0")
+    implementation("androidx.webkit:webkit:1.18.0")
     implementation("com.anthonycr.mezzanine:core:$mezzanineVersion")
-    implementation("com.google.android.material:material:1.15.0")
+    implementation("com.google.android.material:material:1.14.0")
     implementation("com.google.dagger:dagger:$daggerVersion")
-    implementation("com.guolindev.permissionx:permissionx:1.9.0")
-    implementation("com.squareup.okhttp3:okhttp:5.6.0")
-    implementation("com.squareup.okio:okio:3.19.0")
+    implementation("com.guolindev.permissionx:permissionx:1.8.1")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("com.squareup.okio:okio:3.18.2")
     implementation("io.coil-kt.coil3:coil-compose:$coil")
     implementation("io.coil-kt.coil3:coil-compose-core:${coil}")
     implementation("io.coil-kt.coil3:coil-core:$coil")
@@ -172,7 +176,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutines")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:$serialization")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:$serialization")
-    implementation("org.jsoup:jsoup:1.25.0")
+    implementation("org.jsoup:jsoup:1.24.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("com.squareup.leakcanary:leakcanary-android-core:$leakcanary")
@@ -182,9 +186,9 @@ dependencies {
 
     debugRuntimeOnly("com.squareup.leakcanary:leakcanary-android:$leakcanary")
 
-    testImplementation("app.cash.turbine:turbine:1.3.0")
+    testImplementation("app.cash.turbine:turbine:1.2.1")
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.assertj:assertj-core:3.28.0")
+    testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("org.jetbrains.kotlin:kotlin-reflect:${kotlin}")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutines")
     testImplementation("org.robolectric:annotations:$robolectric")
