@@ -27,11 +27,11 @@ android {
     val isCi = System.getenv("CI") == "true"
 
     sourceSets {
-        create("lightningPlus").apply {
-            setRoot("src/LightningPlus")
+        create("succotashPlus").apply {
+            setRoot("src/SuccotashPlus")
         }
-        create("lightningLite").apply {
-            setRoot("src/LightningLite")
+        create("succotashLite").apply {
+            setRoot("src/SuccotashLite")
         }
     }
 
@@ -71,16 +71,16 @@ android {
     val commonVersionCode = 102
 
     productFlavors {
-        create("lightningPlus") {
+        create("succotashPlus") {
             dimension = "capabilities"
             buildConfigField("boolean", "FULL_VERSION", "Boolean.parseBoolean(\"true\")")
-            applicationId = "acr.browser.lightning"
+            applicationId = "com.succotash.browser"
             versionCode = commonVersionCode
         }
-        create("lightningLite") {
+        create("succotashLite") {
             dimension = "capabilities"
             buildConfigField("boolean", "FULL_VERSION", "Boolean.parseBoolean(\"false\")")
-            applicationId = "acr.browser.barebones"
+            applicationId = "com.succotash.browser.lite"
             versionCode = commonVersionCode
         }
     }
@@ -93,7 +93,7 @@ android {
         checkReleaseBuilds = false
         abortOnError = true
     }
-    namespace = "acr.browser.lightning"
+    namespace = "com.succotash.browser"
 
     testOptions {
         unitTests.all {

@@ -16,7 +16,7 @@
 
 <resources>
 
-    <string name="app_name">Lightning</string>
+    <string name="app_name">Succotash</string>
     <string name="action_new_tab">Nova aba</string>
     <string name="action_share">Compartilhar</string>
     <string name="action_history">Histórico</string>
@@ -105,8 +105,6 @@
     <string name="incognito_cookies">Permitir cookies no modo anônimo</string>
     <string name="action_manual">Manual</string>
     <string name="action_auto">Automático</string>
-    <string name="action_follow_me">Contato</string>
-    <string name="url_twitter">twitter.com/RestainoAnthony</string>
     <string name="clear_cache">Limpar cache</string>
     <string name="message_cache_cleared">Cache limpo</string>
     <string name="message_import">Favoritos importados</string>

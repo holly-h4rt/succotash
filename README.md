@@ -1,4 +1,6 @@
-# Lightning Browser [![Build](https://github.com/anthonycr/Lightning-Browser/actions/workflows/action.yml/badge.svg)](https://github.com/anthonycr/Lightning-Browser/actions/workflows/action.yml)
+# Succotash [![Build](https://github.com/holly-h4rt/succotash/actions/workflows/action.yml/badge.svg)](https://github.com/holly-h4rt/succotash/actions/workflows/action.yml)
+
+Based on [Lightning Browser](https://github.com/anthonycr/Lightning-Browser) by Anthony Restaino.
 
 ### Speed, Simplicity, Security
 ![](launcher_icon_small.png)
@@ -46,7 +48,7 @@ alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/det
 ```
 Copyright 2014 Anthony Restaino
 
-Lightning Browser
+Succotash
 
    This Source Code Form is subject to the terms of the 
    Mozilla Public License, v. 2.0. If a copy of the MPL 

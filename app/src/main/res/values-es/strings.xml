@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Lightning</string>
+    <string name="app_name">Succotash</string>
     <string name="action_new_tab">Nueva pestaña</string>
     <string name="action_share">Compartir</string>
     <string name="action_history">Historial</string>
@@ -90,8 +90,6 @@
     <string name="incognito_cookies">Habilitar cookies en el modo incógnito</string>
     <string name="action_manual">Manual</string>
     <string name="action_auto">Auto</string>
-    <string name="action_follow_me">Contáctame</string>
-    <string name="url_twitter">twitter.com/RestainoAnthony</string>
     <string name="clear_cache">Limpiar caché</string>
     <string name="message_cache_cleared">La caché se ha borrado</string>
     <string name="message_import">Los marcadores se han importado</string>
