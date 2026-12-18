@@ -5,12 +5,6 @@ Based on [Lightning Browser](https://github.com/anthonycr/Lightning-Browser) by 
 ### Speed, Simplicity, Security
 ![](launcher_icon_small.png)
 
-### Download
-[<img src="https://f-droid.org/badge/get-it-on.png"
-      alt="Get it on F-Droid"
-      height="80">](https://f-droid.org/app/acr.browser.lightning) [<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" 
-alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=acr.browser.lightning)
-
 ### Features
 * Bookmarks
 
