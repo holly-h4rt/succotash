@@ -130,7 +130,6 @@ class BrowserApp : Application() {
             else -> BuildType.RELEASE
         },
         versionCode = BuildConfig.VERSION_CODE,
-        isPlus = BuildConfig.FULL_VERSION,
     )
 
     companion object {

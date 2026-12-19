@@ -52,14 +52,13 @@ jobs:
       - name: Build release APKs
         env:
           CI: "true"
-        run: ./gradlew :app:assembleSuccotashPlusRelease :app:assembleSuccotashLiteRelease
+        run: ./gradlew :app:assembleRelease
       - name: Verify APKs
         run: python3 scripts/verify_apk.py $(find app/build/outputs/apk -name '*.apk')
       - name: Collect release files
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/succotashPlus/release/app-succotashPlus-release.apk "dist/succotash-plus-${VERSION_NAME}-arm64.apk"
-          cp app/build/outputs/apk/succotashLite/release/app-succotashLite-release.apk "dist/succotash-lite-${VERSION_NAME}-arm64.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/succotash-${VERSION_NAME}-arm64.apk"
           cd dist
           sha256sum *.apk > SHA256SUMS
           cat SHA256SUMS

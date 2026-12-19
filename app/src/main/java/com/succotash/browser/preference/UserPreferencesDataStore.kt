@@ -9,10 +9,8 @@ import com.succotash.browser.browser.tab.settings.TextSize
 import com.succotash.browser.browser.ui.TabConfiguration
 import com.succotash.browser.constant.DEFAULT_ENCODING
 import com.succotash.browser.constant.SCHEME_BOOKMARKS
-import com.succotash.browser.device.BuildInfo
 import com.succotash.browser.device.ScreenSize
 import com.succotash.browser.icon.BrowserIcon
-import com.succotash.browser.icon.defaultIcon
 import com.succotash.browser.preference.datastore.EnumPreferenceStore
 import com.succotash.browser.preference.datastore.NonNullPreferenceStore
 import com.succotash.browser.preference.datastore.NullablePreferenceStore
@@ -41,7 +39,6 @@ import javax.inject.Singleton
 class UserPreferencesDataStore @Inject constructor(
     private val application: Application,
     screenSize: ScreenSize,
-    buildInfo: BuildInfo,
 ) {
     private val dataStore = PreferenceDataStoreFactory.create(
         migrations = listOf(
@@ -505,7 +502,7 @@ class UserPreferencesDataStore @Inject constructor(
     val browserIcon: EnumPreferenceStore<BrowserIcon> = EnumPreferenceStore<BrowserIcon>(
         key = intPreferencesKey(BROWSER_ICON),
         dataStore = dataStore,
-        defaultValue = buildInfo.defaultIcon()
+        defaultValue = BrowserIcon.ORANGE
     )
 
     companion object {

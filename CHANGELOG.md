@@ -19,6 +19,7 @@ Upcoming
 - Changed: Launcher activity aliases moved into the main manifest and renamed to `com.succotash.browser.*`
 - Changed: Backups disabled so browsing data cannot leave the device through cloud backup
 - Changed: Version name and code can be supplied through `VERSION_NAME` and `VERSION_CODE`; tagged builds publish a release automatically
+- Removed: Lite flavor; the Plus build is now the only build
 
 Version 5.1.0 *(2019-10-01)*
 ----------------------------
