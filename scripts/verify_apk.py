@@ -60,7 +60,12 @@ def parse_manifest(xmltree: str) -> list[dict]:
     return nodes
 
 
-def check_apk(apk: Path, build_tools: Path) -> list[str]:
+def check_apk(
+    apk: Path,
+    build_tools: Path,
+    expect_name: str | None = None,
+    expect_code: int | None = None,
+) -> list[str]:
     errors: list[str] = []
     nodes = parse_manifest(
         run([str(build_tools / "aapt2"), "dump", "xmltree", "--file", "AndroidManifest.xml", str(apk)])
@@ -81,6 +86,13 @@ def check_apk(apk: Path, build_tools: Path) -> list[str]:
             errors.append(f"{name}: component still uses the {LEGACY_PACKAGE} package")
 
     badging = run([str(build_tools / "aapt2"), "dump", "badging", str(apk)])
+    package_line = next((line for line in badging.splitlines() if line.startswith("package:")), "")
+    name_match = re.search(r"versionName='([^']*)'", package_line)
+    code_match = re.search(r"versionCode='(\d+)'", package_line)
+    if expect_name is not None and (name_match is None or name_match.group(1) != expect_name):
+        errors.append(f"versionName is {name_match.group(1) if name_match else 'missing'}, expected {expect_name}")
+    if expect_code is not None and (code_match is None or int(code_match.group(1)) != expect_code):
+        errors.append(f"versionCode is {code_match.group(1) if code_match else 'missing'}, expected {expect_code}")
     native_code = [line for line in badging.splitlines() if line.startswith("native-code")]
     if native_code != ["native-code: 'arm64-v8a'"]:
         errors.append(f"unexpected native code: {native_code or 'none'}")
@@ -92,13 +104,15 @@ def check_apk(apk: Path, build_tools: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expect-version-name", help="fail unless every APK reports this versionName")
+    parser.add_argument("--expect-version-code", type=int, help="fail unless every APK reports this versionCode")
     parser.add_argument("apks", nargs="+", type=Path)
     args = parser.parse_args()
 
     build_tools = find_build_tools()
     failed = False
     for apk in args.apks:
-        errors = check_apk(apk, build_tools)
+        errors = check_apk(apk, build_tools, args.expect_version_name, args.expect_version_code)
         if errors:
             failed = True
             print(f"{apk}: FAIL")

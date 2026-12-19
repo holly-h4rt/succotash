@@ -7,7 +7,7 @@ plugins {
     id("com.autonomousapps.dependency-analysis") version "3.21.0"
     id("com.squareup.sort-dependencies") version "0.21.0"
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
-    id("com.anthonycr.plugins.mockingbird") version "3.5.0"
+    id("com.anthonycr.plugins.mockingbird") version "3.6.0"
     id("app.cash.licensee") version "1.14.1"
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
@@ -32,8 +32,6 @@ android {
             abiFilters.add("arm64-v8a")
         }
     }
-
-    val isCi = System.getenv("CI") == "true"
 
     buildFeatures {
         viewBinding = true
@@ -65,8 +63,8 @@ android {
         named("release") {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
-            isMinifyEnabled = !isCi
-            isShrinkResources = !isCi
+            isMinifyEnabled = true
+            isShrinkResources = true
             setProguardFiles(listOf("proguard-project.txt"))
             enableUnitTestCoverage = false
             enableAndroidTestCoverage = false
