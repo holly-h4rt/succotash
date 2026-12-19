@@ -26,3 +26,4 @@ Succotash is a fork of [Lightning Browser](https://github.com/anthonycr/Lightnin
 - Keep the alias `android:enabled` flags in the manifest in sync with `BrowserIconSelector`.
 - Backups are limited to bookmarks and settings via `res/xml/backup_rules.xml` and `res/xml/data_extraction_rules.xml`.
 - Mockingbird must stay at 3.6.0 or newer for Kotlin 2.5 compatibility; older versions break unit test compilation.
+- Dependabot needs the repository dependency graph enabled (Settings -> Code security); it is currently off, so the Dependabot config is inert until it is turned on.

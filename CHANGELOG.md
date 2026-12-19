@@ -21,7 +21,7 @@ Upcoming
 - Removed: Lite flavor; the Plus build is now the only build
 - Changed: Release builds are minified and resource-shrunk
 - Changed: Releases derive the version code from the tag and refuse to publish debug-signed APKs
-- Changed: CI runs lint, unit tests, and dependency review
+- Changed: CI runs lint and unit tests
 
 Version 5.1.0 *(2019-10-01)*
 ----------------------------

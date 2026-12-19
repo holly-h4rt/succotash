@@ -41,16 +41,3 @@ jobs:
         with:
           name: apks
           path: app/build/outputs/apk/**/*.apk
-
-  dependency-review:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v7
-      - name: Dependency review
-        uses: actions/dependency-review-action@v4
