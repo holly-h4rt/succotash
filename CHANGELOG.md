@@ -9,7 +9,6 @@ Upcoming
 - New: Force websites to render in dark mode
 - New: Toggle to enable/disable opening links in other apps (on by default)
 - New: Proper OSS attribution screen
-- New: Different app icons for Lite and Plus
 - New: Setting for changing app icon
 - New: Dynamically limit active tabs for improved memory management
 - Fixed: A large number of accumulated bugs
@@ -17,9 +16,12 @@ Upcoming
 - Removed: Ask search engine option (RIP)
 - Changed: Only arm64-v8a (64-bit ARM) devices are supported
 - Changed: Launcher activity aliases moved into the main manifest and renamed to `com.succotash.browser.*`
-- Changed: Backups disabled so browsing data cannot leave the device through cloud backup
+- Changed: Cloud backup and device-to-device transfer include only bookmarks and settings
 - Changed: Version name and code can be supplied through `VERSION_NAME` and `VERSION_CODE`; tagged builds publish a release automatically
 - Removed: Lite flavor; the Plus build is now the only build
+- Changed: Release builds are minified and resource-shrunk
+- Changed: Releases derive the version code from the tag and refuse to publish debug-signed APKs
+- Changed: CI runs lint and unit tests
 
 Version 5.1.0 *(2019-10-01)*
 ----------------------------

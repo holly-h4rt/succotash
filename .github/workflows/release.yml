@@ -12,9 +12,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout sources
         uses: actions/checkout@v7
@@ -28,9 +33,22 @@ jobs:
       - name: Resolve version
         run: |
           tag="${{ github.event.inputs.tag || github.ref_name }}"
-          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
-          echo "VERSION_NAME=${tag#v}" >> "$GITHUB_ENV"
-          echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          if [[ ! "$tag" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Tag '$tag' must look like vMAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          major="${BASH_REMATCH[1]}"
+          minor="${BASH_REMATCH[2]}"
+          patch="${BASH_REMATCH[3]}"
+          if (( minor > 99 || patch > 99 )); then
+            echo "::error::Minor and patch versions must be below 100"
+            exit 1
+          fi
+          {
+            echo "RELEASE_TAG=$tag"
+            echo "VERSION_NAME=${tag#v}"
+            echo "VERSION_CODE=$((major * 10000 + minor * 100 + patch))"
+          } >> "$GITHUB_ENV"
       - name: Configure signing
         env:
           KEYSTORE_BASE64: ${{ secrets.SUCCOTASH_KEYSTORE_BASE64 }}
@@ -38,9 +56,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.SUCCOTASH_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.SUCCOTASH_KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "No signing secrets configured; the build will use the debug key."
-            exit 0
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Add SUCCOTASH_KEYSTORE_BASE64, SUCCOTASH_KEYSTORE_PASSWORD, SUCCOTASH_KEY_ALIAS, and SUCCOTASH_KEY_PASSWORD so releases are not signed with the runner's debug key."
+            exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/succotash.jks"
           {
@@ -49,12 +67,14 @@ jobs:
             echo "SUCCOTASH_KEY_ALIAS=$KEY_ALIAS"
             echo "SUCCOTASH_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Build release APKs
-        env:
-          CI: "true"
+      - name: Build release APK
         run: ./gradlew :app:assembleRelease
-      - name: Verify APKs
-        run: python3 scripts/verify_apk.py $(find app/build/outputs/apk -name '*.apk')
+      - name: Verify APK
+        run: |
+          python3 scripts/verify_apk.py \
+            --expect-version-name "$VERSION_NAME" \
+            --expect-version-code "$VERSION_CODE" \
+            app/build/outputs/apk/release/app-release.apk
       - name: Collect release files
         run: |
           mkdir -p dist
@@ -71,5 +91,5 @@ jobs:
           else
             gh release create "$RELEASE_TAG" dist/* \
               --title "Succotash $VERSION_NAME" \
-              --notes "APKs built from $GITHUB_SHA by the release workflow."
+              --notes "APK built from $GITHUB_SHA by the release workflow."
           fi
