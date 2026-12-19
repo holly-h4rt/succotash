@@ -12,6 +12,10 @@ COMPONENT_TAGS = {"activity", "activity-alias", "service", "receiver"}
 LEGACY_PACKAGE = "acr.browser.lightning"
 
 
+def version_key(path: Path) -> tuple[int, ...]:
+    return tuple(int(part) if part.isdigit() else 0 for part in re.split(r"[.-]", path.name))
+
+
 def find_build_tools() -> Path:
     for env in ("ANDROID_HOME", "ANDROID_SDK_ROOT"):
         root = os.environ.get(env)
@@ -20,7 +24,7 @@ def find_build_tools() -> Path:
         build_tools = Path(root) / "build-tools"
         if not build_tools.is_dir():
             continue
-        for candidate in sorted(build_tools.iterdir(), reverse=True):
+        for candidate in sorted(build_tools.iterdir(), key=version_key, reverse=True):
             if (candidate / "aapt2").exists() and (candidate / "apksigner").exists():
                 return candidate
     raise SystemExit("Android build-tools not found; set ANDROID_HOME")
