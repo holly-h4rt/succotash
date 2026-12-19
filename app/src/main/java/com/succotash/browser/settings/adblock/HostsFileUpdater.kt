@@ -26,7 +26,7 @@ interface HostsFileUpdater {
 /**
  * The default implementation that reads from the file and outputs the contents to
  * `local_hosts.txt` in the external files directory. This file is transparently readable by the
- * [acr.browser.lightning.adblock.source.FileHostsDataSource].
+ * [com.succotash.browser.adblock.source.FileHostsDataSource].
  */
 class DefaultHostsFileUpdater @Inject constructor(
     private val application: Application,

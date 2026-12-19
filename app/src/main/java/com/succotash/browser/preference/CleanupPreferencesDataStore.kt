@@ -9,7 +9,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import javax.inject.Inject
 
 /**
- * Store for [acr.browser.lightning.migration.Cleanup] that knows the last installed app version.
+ * Store for [com.succotash.browser.migration.Cleanup] that knows the last installed app version.
  */
 class CleanupPreferencesDataStore @Inject constructor(
     private val application: Application
