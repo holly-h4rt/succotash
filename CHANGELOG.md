@@ -13,8 +13,12 @@ Upcoming
 - New: Setting for changing app icon
 - New: Dynamically limit active tabs for improved memory management
 - Fixed: A large number of accumulated bugs
+- Fixed: APKs failed to install with "There was a problem parsing the package" because the launcher activity aliases targeted the pre-rename `acr.browser.lightning.DefaultBrowserActivity`
 - Removed: Ask search engine option (RIP)
 - Changed: Only arm64-v8a (64-bit ARM) devices are supported
+- Changed: Launcher activity aliases moved into the main manifest and renamed to `com.succotash.browser.*`
+- Changed: Backups disabled so browsing data cannot leave the device through cloud backup
+- Changed: Version name and code can be supplied through `VERSION_NAME` and `VERSION_CODE`; tagged builds publish a release automatically
 
 Version 5.1.0 *(2019-10-01)*
 ----------------------------

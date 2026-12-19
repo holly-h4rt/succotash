@@ -22,7 +22,12 @@ Based on [Lightning Browser](https://github.com/anthonycr/Lightning-Browser) by 
 * `arm64-v8a` (64-bit ARM) only
 
 ### Signing
-Release APKs are signed with the keystore from `SUCCOTASH_KEYSTORE`, `SUCCOTASH_KEYSTORE_PASSWORD`, `SUCCOTASH_KEY_ALIAS`, and `SUCCOTASH_KEY_PASSWORD` when those are set. Without them, they fall back to the debug key so the build output can still be installed.
+Release APKs are signed with the keystore from `SUCCOTASH_KEYSTORE`, `SUCCOTASH_KEYSTORE_PASSWORD`, `SUCCOTASH_KEY_ALIAS`, and `SUCCOTASH_KEY_PASSWORD` when those are set. Without them, they fall back to the debug key so local builds can still be installed. Add `SUCCOTASH_KEYSTORE_BASE64` (the keystore encoded with `base64 -w0`) and the same three companion secrets to the repository so CI signs with a stable key.
+
+### Releases
+Push a tag such as `v5.1.1`, or run the Release workflow manually with a tag, to publish a release. The workflow takes `VERSION_NAME` from the tag and `VERSION_CODE` from the workflow run number, builds both flavors, runs `scripts/verify_apk.py`, and attaches `succotash-plus-<version>-arm64.apk`, `succotash-lite-<version>-arm64.apk`, and `SHA256SUMS` to the GitHub release.
+
+`scripts/verify_apk.py` fails the build when an `activity-alias` targets an activity that is not declared, when a component with an intent filter lacks `android:exported`, when a component still uses the `acr.browser.lightning` package, when the APK contains ABIs other than `arm64-v8a`, or when the signature or zip alignment is invalid.
 
 ### Permissions
 

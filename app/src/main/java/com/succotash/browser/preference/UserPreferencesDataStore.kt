@@ -299,7 +299,7 @@ class UserPreferencesDataStore @Inject constructor(
     /**
      * The index of the user agent choice that should be used by the browser.
      *
-     * @see acr.browser.lightning.useragent.UserAgentProvider
+     * @see com.succotash.browser.useragent.UserAgentProvider
      */
     val userAgentChoice: EnumPreferenceStore<UserAgentChoice> = EnumPreferenceStore(
         key = intPreferencesKey(USER_AGENT),

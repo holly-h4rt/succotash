@@ -16,12 +16,12 @@ class BrowserIconSelector @Inject constructor(
 
     private val orangeIconComponent = ComponentName(
         buildInfo.packageName,
-        "acr.browser.lightning.DefaultBrowserActivityOrange"
+        "com.succotash.browser.DefaultBrowserActivityOrange"
     )
 
     private val blueIconComponent = ComponentName(
         buildInfo.packageName,
-        "acr.browser.lightning.DefaultBrowserActivityBlue"
+        "com.succotash.browser.DefaultBrowserActivityBlue"
     )
 
     private val allIcons = listOf(blueIconComponent, orangeIconComponent)

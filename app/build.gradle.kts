@@ -16,11 +16,14 @@ android {
     compileSdk = 37
     compileSdkMinor = 2
 
+    val versionNameOverride = System.getenv("VERSION_NAME")?.takeIf(String::isNotBlank)
+    val versionCodeOverride = System.getenv("VERSION_CODE")?.toIntOrNull()
+
     defaultConfig {
         buildToolsVersion = "37.0.0"
         minSdk = 24
         targetSdk = 37
-        versionName = "5.1.0"
+        versionName = versionNameOverride ?: "5.1.0"
         vectorDrawables.useSupportLibrary = true
 
         ndk {
@@ -79,7 +82,7 @@ android {
 
     flavorDimensions.add("capabilities")
 
-    val commonVersionCode = 102
+    val commonVersionCode = versionCodeOverride ?: 102
 
     productFlavors {
         create("succotashPlus") {
