@@ -177,7 +177,7 @@
 
         <activity-alias
             android:name="com.succotash.browser.DefaultBrowserActivityOrange"
-            android:enabled="@bool/alias_orange_enabled"
+            android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_orange"
             android:targetActivity="com.succotash.browser.DefaultBrowserActivity">
@@ -193,7 +193,7 @@
 
         <activity-alias
             android:name="com.succotash.browser.DefaultBrowserActivityBlue"
-            android:enabled="@bool/alias_blue_enabled"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_blue"
             android:targetActivity="com.succotash.browser.DefaultBrowserActivity">

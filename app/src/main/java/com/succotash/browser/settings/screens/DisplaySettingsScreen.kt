@@ -4,10 +4,8 @@ import com.succotash.browser.AppTheme
 import com.succotash.browser.R
 import com.succotash.browser.browser.tab.settings.TextSize
 import com.succotash.browser.browser.ui.TabConfiguration
-import com.succotash.browser.device.BuildInfo
 import com.succotash.browser.icon.BrowserIcon
 import com.succotash.browser.icon.BrowserIconSelector
-import com.succotash.browser.icon.defaultIcon
 import com.succotash.browser.preference.UserPreferencesDataStore
 import com.succotash.browser.resources.ResourceProvider
 import com.succotash.browser.settings.framework.ClickableOnClick
@@ -20,7 +18,6 @@ import androidx.webkit.WebViewFeature
 import javax.inject.Inject
 
 class DisplaySettingsScreen @Inject constructor(
-    private val buildInfo: BuildInfo,
     private val resourceProvider: ResourceProvider,
     private val userPreferencesDataStore: UserPreferencesDataStore,
     private val browserIconSelector: BrowserIconSelector,
@@ -119,7 +116,7 @@ class DisplaySettingsScreen @Inject constructor(
             ClickableState(
                 title = resourceProvider.stringResource(R.string.app_icon),
                 summary = {
-                    if (buildInfo.defaultIcon() == userPreferencesDataStore.browserIcon.get()) {
+                    if (BrowserIcon.ORANGE == userPreferencesDataStore.browserIcon.get()) {
                         resourceProvider.stringResource(R.string.icon_default)
                     } else {
                         resourceProvider.stringResource(R.string.icon_alternate)
@@ -131,7 +128,7 @@ class DisplaySettingsScreen @Inject constructor(
                             title = resourceProvider.stringResource(R.string.app_icon),
                             values = BrowserIcon.entries.map {
                                 SettingsBottomSheetChooserState.ChooserEntry(
-                                    text = if (buildInfo.defaultIcon() == it) {
+                                    text = if (BrowserIcon.ORANGE == it) {
                                         resourceProvider.stringResource(R.string.icon_default)
                                     } else {
                                         resourceProvider.stringResource(R.string.icon_alternate)

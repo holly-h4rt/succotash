@@ -24,6 +24,8 @@ android {
         minSdk = 24
         targetSdk = 37
         versionName = versionNameOverride ?: "5.1.0"
+        applicationId = "com.succotash.browser"
+        versionCode = versionCodeOverride ?: 102
         vectorDrawables.useSupportLibrary = true
 
         ndk {
@@ -32,15 +34,6 @@ android {
     }
 
     val isCi = System.getenv("CI") == "true"
-
-    sourceSets {
-        create("succotashPlus").apply {
-            setRoot("src/SuccotashPlus")
-        }
-        create("succotashLite").apply {
-            setRoot("src/SuccotashLite")
-        }
-    }
 
     buildFeatures {
         viewBinding = true
@@ -80,24 +73,6 @@ android {
         }
     }
 
-    flavorDimensions.add("capabilities")
-
-    val commonVersionCode = versionCodeOverride ?: 102
-
-    productFlavors {
-        create("succotashPlus") {
-            dimension = "capabilities"
-            buildConfigField("boolean", "FULL_VERSION", "Boolean.parseBoolean(\"true\")")
-            applicationId = "com.succotash.browser"
-            versionCode = commonVersionCode
-        }
-        create("succotashLite") {
-            dimension = "capabilities"
-            buildConfigField("boolean", "FULL_VERSION", "Boolean.parseBoolean(\"false\")")
-            applicationId = "com.succotash.browser.lite"
-            versionCode = commonVersionCode
-        }
-    }
     packaging {
         resources {
             excludes += listOf(".readme")

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <bool name="alias_orange_enabled">false</bool>
-    <bool name="alias_blue_enabled">true</bool>
-</resources>

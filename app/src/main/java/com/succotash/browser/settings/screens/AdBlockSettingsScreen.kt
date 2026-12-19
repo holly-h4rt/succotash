@@ -1,6 +1,5 @@
 package com.succotash.browser.settings.screens
 
-import com.succotash.browser.BuildConfig
 import com.succotash.browser.R
 import com.succotash.browser.adblock.BloomFilterAdBlocker
 import com.succotash.browser.adblock.source.HostsSourcePreference
@@ -33,24 +32,24 @@ class AdBlockSettingsScreen @Inject constructor(
                 onToggle = {
                     userPreferencesDataStore.adBlockEnabled.set(it)
                     null
-                }), if (BuildConfig.FULL_VERSION) {
-                ClickableState(
-                    title = resourceProvider.stringResource(R.string.block_ad_source),
-                    summary = {
-                        userPreferencesDataStore.selectedHostsSource().toSummary(resourceProvider)
-                    },
-                    onClick = ClickableOnClick.ItemSelector(
-                        produceState = {
-                            SettingsBottomSheetChooserState(
-                                title = resourceProvider.stringResource(R.string.block_ad_source),
-                                values = HostsSourcePreference.entries.map {
-                                    SettingsBottomSheetChooserState.ChooserEntry(
-                                        it.displayText(resourceProvider)
-                                    )
-                                },
-                                selected = HostsSourcePreference.entries.indexOf(
-                                    userPreferencesDataStore.hostsSource.get()
-                                ),
+                }),
+            ClickableState(
+                title = resourceProvider.stringResource(R.string.block_ad_source),
+                summary = {
+                    userPreferencesDataStore.selectedHostsSource().toSummary(resourceProvider)
+                },
+                onClick = ClickableOnClick.ItemSelector(
+                    produceState = {
+                        SettingsBottomSheetChooserState(
+                            title = resourceProvider.stringResource(R.string.block_ad_source),
+                            values = HostsSourcePreference.entries.map {
+                                SettingsBottomSheetChooserState.ChooserEntry(
+                                    it.displayText(resourceProvider)
+                                )
+                            },
+                            selected = HostsSourcePreference.entries.indexOf(
+                                userPreferencesDataStore.hostsSource.get()
+                            ),
                             )
                         },
                         onSelected = { index ->
@@ -119,15 +118,7 @@ class AdBlockSettingsScreen @Inject constructor(
                             }
                         }
                     )
-                )
-            } else {
-                ClickableState(
-                    enabled = { false },
-                    title = resourceProvider.stringResource(R.string.block_ad_source),
-                    summary = { resourceProvider.stringResource(R.string.block_ads_upsell_source) },
-                    onClick = ClickableOnClick.None
-                )
-            },
+                ),
             ClickableState(
                 enabled = { userPreferencesDataStore.selectedHostsSource() is HostsSourceType.Remote },
                 title = resourceProvider.stringResource(R.string.block_ad_refresh_now),
